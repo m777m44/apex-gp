@@ -2,6 +2,7 @@
  * Heroes Car — سيارة هيروس
  * Android milestone 1: SDL3 boot screen with the animated brand gradient.
  * All motion is delta-time based so the animation is identical at any FPS.
+ * Drawing uses plain filled rects — guaranteed on every SDL3 renderer.
  *
  * Based on the VDrift engine project (GPL-3.0). Branding (C) 2026 m777m44.
  */
@@ -47,6 +48,13 @@ Rgb BrandCycle(float t)
 	return Lerp(PRIMARY_3, PRIMARY_1, (t - 2.0f / 3.0f) * 3.0f);
 }
 
+Uint8 ToByte(float v)
+{
+	if (v < 0.0f) v = 0.0f;
+	if (v > 1.0f) v = 1.0f;
+	return static_cast<Uint8>(v * 255.0f + 0.5f);
+}
+
 } // namespace
 
 int main(int argc, char **argv)
@@ -68,11 +76,16 @@ int main(int argc, char **argv)
 		return 1;
 	}
 
-	SDL_Renderer *renderer = SDL_CreateRenderer(window, nullptr);
+	/* Explicit GLES2 first (the reliable path on Android), then auto, then software. */
+	SDL_Renderer *renderer = SDL_CreateRenderer(window, "opengles2");
 	if (!renderer)
 	{
-		/* GPU renderer unavailable — fall back to software so the app still boots. */
-		SDL_Log("GPU renderer failed (%s), trying software renderer", SDL_GetError());
+		SDL_Log("opengles2 renderer failed (%s), trying auto", SDL_GetError());
+		renderer = SDL_CreateRenderer(window, nullptr);
+	}
+	if (!renderer)
+	{
+		SDL_Log("auto renderer failed (%s), trying software", SDL_GetError());
 		renderer = SDL_CreateRenderer(window, "software");
 	}
 	if (!renderer)
@@ -110,31 +123,39 @@ int main(int argc, char **argv)
 		const Rgb left = BrandCycle(cycle);
 		const Rgb right = BrandCycle(cycle + 0.35f);
 
-		SDL_Vertex quad[4];
 		int ww = 0, wh = 0;
 		SDL_GetWindowSizeInPixels(window, &ww, &wh);
+		if (ww <= 0 || wh <= 0)
+		{
+			ww = 1280;
+			wh = 720;
+		}
 
-		const SDL_FColor cl = {left.r, left.g, left.b, 1.0f};
-		const SDL_FColor cr = {right.r, right.g, right.b, 1.0f};
-		const SDL_FPoint tl = {0.0f, 0.0f}, tr = {(float)ww, 0.0f}, bl = {0.0f, (float)wh}, br = {(float)ww, (float)wh};
-		quad[0] = {tl, cl, {0, 0}};
-		quad[1] = {tr, cr, {0, 0}};
-		quad[2] = {bl, cl, {0, 0}};
-		quad[3] = {br, cr, {0, 0}};
+		/* Vertical gradient via horizontal strips — plain fill, full coverage. */
+		const int STRIPS = 48;
+		for (int i = 0; i < STRIPS; ++i)
+		{
+			const float t = static_cast<float>(i) / static_cast<float>(STRIPS - 1);
+			const Rgb c = Lerp(left, right, t);
+			SDL_FRect strip;
+			strip.x = 0.0f;
+			strip.y = t * static_cast<float>(wh);
+			strip.w = static_cast<float>(ww);
+			strip.h = static_cast<float>(wh) / static_cast<float>(STRIPS) + 2.0f;
+			SDL_SetRenderDrawColor(renderer, ToByte(c.r), ToByte(c.g), ToByte(c.b), 255);
+			SDL_RenderFillRect(renderer, &strip);
+		}
 
-		SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_NONE);
-		SDL_RenderGeometry(renderer, nullptr, quad, 4, nullptr, 0);
-
-		/* Soft dark-glass vignette strip at the bottom (surface token). */
-		const SDL_FColor surface = {0.039f, 0.047f, 0.078f, 0.55f};
-		const SDL_FPoint stl = {0.0f, wh * 0.85f}, str = {(float)ww, wh * 0.85f};
-		SDL_Vertex strip[4];
-		strip[0] = {stl, surface, {0, 0}};
-		strip[1] = {str, surface, {0, 0}};
-		strip[2] = {bl, {0, 0, 0, 0}, {0, 0}};
-		strip[3] = {br, {0, 0, 0, 0}, {0, 0}};
-		SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
-		SDL_RenderGeometry(renderer, nullptr, strip, 4, nullptr, 0);
+		/* Dark-glass strip at the bottom (SURFACE token). */
+		SDL_SetRenderDrawColor(renderer, ToByte(0.039f), ToByte(0.047f), ToByte(0.078f), 140);
+		{
+			SDL_FRect surface;
+			surface.x = 0.0f;
+			surface.y = static_cast<float>(wh) * 0.85f;
+			surface.w = static_cast<float>(ww);
+			surface.h = static_cast<float>(wh) * 0.15f;
+			SDL_RenderFillRect(renderer, &surface);
+		}
 
 		SDL_RenderPresent(renderer);
 	}
