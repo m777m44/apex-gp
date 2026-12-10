@@ -19,3 +19,9 @@ heroes-car-win
 heroes-car.cfg
 heroes-car.conf
 config.log
+
+# Android port build artifacts
+.gradle/
+.cxx/
+android/app/jni/SDL/
+local.properties
