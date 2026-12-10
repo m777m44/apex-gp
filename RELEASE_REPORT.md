@@ -97,6 +97,26 @@ exit) requires an OpenGL display and is pending on a desktop machine.
 4. Create the GitHub release for tag `v1.0.0-heroes` (see §10).
 5. Cut `v1.1.0-heroes` with the themed data pack.
 
+## 10a. Android port — milestone 1 delivered
+
+- `android/` scaffold based on the official SDL3 `android-project` template:
+  Gradle wrapper, SDL Java glue, GLES 2.0 manifest, app id
+  `com.m777m44.heroescar`, bilingual app name, generated brand icons.
+- Native milestone-1 core (`android/app/jni/src/main.cpp`): delta-time
+  animated brand-gradient boot screen (cyan → magenta → gold, 8s cycle,
+  tap/key to exit) — compile-verified with `-Wall -Wextra` against SDL3
+  3.4.22 headers.
+- CI workflow `android.yml` **succeeded on first run**: fetches SDL3 3.4.22,
+  cross-compiles with the NDK, produces a debug APK artifact
+  (`heroes-car-android-debug-apk`, run
+  [48625586506](https://github.com/m777m44/apex-gp/actions/runs/48625586506)).
+- **Scope honesty:** this APK boots the SDL3 engine core with the brand boot
+  screen — it is **not the full game yet**. Milestones remaining:
+  M2 — compile the Heroes Car engine sources for the NDK (vendor
+  Bullet/Vorbis/curl/libdeflate);
+  M3 — port desktop GLSL shaders to GLES, add touch input mapping, and ship
+  the data pack (APK expansion or on-first-run download).
+
 ## 10. Links
 
 - Pull request: https://github.com/m777m44/apex-gp/pull/3

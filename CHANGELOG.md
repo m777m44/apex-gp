@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 - Full mirror of the VDrift repository: all branches, tags, and commit history preserved.
+- **Android port, milestone 1:** `android/` SDL3 scaffold + CI that builds a
+  debug APK artifact (boot-screen core with the animated brand gradient).
+- CI workflow producing a playable Linux bundle artifact (binary + official game data).
 - Full rebrand to Heroes Car / سيارة هيروس (executable `heroes-car`, settings `~/.heroes-car`).
 - Central brand identity header `src/branding.h` with the animated UI palette
   (Cyan → Magenta → Gold) and brand strings.
