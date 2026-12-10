@@ -6,6 +6,7 @@
  * Based on the VDrift engine project (GPL-3.0). Branding (C) 2026 m777m44.
  */
 #include <SDL3/SDL.h>
+#include <SDL3/SDL_main.h>
 #include <cmath>
 
 namespace
@@ -70,11 +71,18 @@ int main(int argc, char **argv)
 	SDL_Renderer *renderer = SDL_CreateRenderer(window, nullptr);
 	if (!renderer)
 	{
+		/* GPU renderer unavailable — fall back to software so the app still boots. */
+		SDL_Log("GPU renderer failed (%s), trying software renderer", SDL_GetError());
+		renderer = SDL_CreateRenderer(window, "software");
+	}
+	if (!renderer)
+	{
 		SDL_Log("SDL_CreateRenderer failed: %s", SDL_GetError());
 		SDL_DestroyWindow(window);
 		SDL_Quit();
 		return 1;
 	}
+	SDL_Log("Heroes Car M1 core up: renderer=%s", SDL_GetRendererName(renderer));
 
 	Uint64 last = SDL_GetPerformanceCounter();
 	const Uint64 freq = SDL_GetPerformanceFrequency();
