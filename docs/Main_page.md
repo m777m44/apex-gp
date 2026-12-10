@@ -1,7 +1,7 @@
-**VDrift Wiki**
+**Heroes Car Wiki**
 ===============
 
-Welcome to the [VDrift Wiki](Project:About.md).
+Welcome to the [Heroes Car Wiki](Project:About.md).
 
 **[General](:Category:General.md)**
 
@@ -35,7 +35,7 @@ Welcome to the [VDrift Wiki](Project:About.md).
 
 -   [User settings directory](User_settings_directory.md)
 -   [Data directory](Data_directory.md)
--   [VDrift.config](VDrift_config.md)
+-   [Heroes Car.config](Heroes Car_config.md)
 -   [Adding video modes](Adding_video_modes.md)
 -   [options.config](Options_config.md)
 -   [Sound and graphics formats](Sound_and_graphics_formats.md)

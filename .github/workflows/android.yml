@@ -1,0 +1,41 @@
+name: Heroes Car Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [heroes-car-dev]
+    paths:
+      - 'android/**'
+      - '.github/workflows/android.yml'
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Fetch SDL3 source
+        run: |
+          wget -q --tries=3 -O /tmp/sdl3.tar.gz \
+            "https://github.com/libsdl-org/SDL/releases/download/release-3.4.22/SDL3-3.4.22.tar.gz"
+          tar xzf /tmp/sdl3.tar.gz -C /tmp
+          mv /tmp/SDL3-3.4.22 android/app/jni/SDL
+          ls android/app/jni/SDL/Android.mk
+
+      - name: Build debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: heroes-car-android-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+          retention-days: 30

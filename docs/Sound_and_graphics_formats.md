@@ -6,7 +6,7 @@ Textures are all in [Portable Network Graphic (PNG)](http://www.libpng.org/pub/p
 Models
 ------
 
-Models used in the game are all [JOE format](JOE_format.md), which is produced by a [Python script](https://github.com/VDrift/blender-scripts) for [Blender3D](http://www.blender3d.org/). Currently models are used for cars (glass, interiors, wheels, etc.) and track objects.
+Models used in the game are all [JOE format](JOE_format.md), which is produced by a [Python script](https://github.com/Heroes Car/blender-scripts) for [Blender3D](http://www.blender3d.org/). Currently models are used for cars (glass, interiors, wheels, etc.) and track objects.
 
 Sounds
 ------

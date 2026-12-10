@@ -1,9 +1,9 @@
-This article gives a rough idea of what it takes to create a car for VDrift.
+This article gives a rough idea of what it takes to create a car for Heroes Car.
 
 Get the Art Tools
 -----------------
 
-Download the [Blender export scripts](https://github.com/VDrift/blender-scripts) from [GitHub](Getting_the_development_version.md).
+Download the [Blender export scripts](https://github.com/Heroes Car/blender-scripts) from [GitHub](Getting_the_development_version.md).
 
 Create Models
 -------------
@@ -42,7 +42,7 @@ Add a texture "brake.png" that is the same as the body graphic, but the brake li
 Export the Models
 -----------------
 
-Using the Python script ("vdrift.py") you can export objects modeled in Blender to JOE format. The mesh needs to be all triangles before export. The currently selected object is exported. Object level transformations are not exported, so make sure any rotation or moving or scaling is done in edit mode, not object mode. You can actually position the car wherever you want, but all of your positioning must match up with the values in the car's .car file.
+Using the Python script ("heroes-car.py") you can export objects modeled in Blender to JOE format. The mesh needs to be all triangles before export. The currently selected object is exported. Object level transformations are not exported, so make sure any rotation or moving or scaling is done in edit mode, not object mode. You can actually position the car wherever you want, but all of your positioning must match up with the values in the car's .car file.
 
 About file
 ----------
@@ -54,7 +54,7 @@ Car Definition File
 
 Finally you must write car definition file, which contains all of the [car parameters](Car_parameters.md). Try to find accurate information regarding the specifications of the car and duplicate it as closely as possible. The units are all in [MKS](http://scienceworld.wolfram.com/physics/MKS.html) (meters, kilograms, seconds). It might also help to read [*The Physics of Racing*](http://www.miata.net/sport/Physics/) by Brian Beckman.
 
-Needless to say, it requires a lot of knowledge to create a car definition file from scratch, so it is recommended to use one of existing car files as a template. Many of the [community-made cars for Racer](http://www.racer-xtreme.com/) have very similar values that can be used for VDrift.
+Needless to say, it requires a lot of knowledge to create a car definition file from scratch, so it is recommended to use one of existing car files as a template. Many of the [community-made cars for Racer](http://www.racer-xtreme.com/) have very similar values that can be used for Heroes Car.
 
 Locations
 ---------
@@ -64,7 +64,7 @@ All the files needed for a car go into the directory **data/cars/car\_name/**, w
 Need Help?
 ----------
 
-Try the related wiki articles on [car files and formats](Car_files_and_formats.md), [car parameters](Car_parameters.md), or the [car modeling tutorial](3D_modeling.md). If you get stuck, feel free to ask questions in our [VDrift.net Help forum](http://vdrift.net/Forum/viewforum.php?f=1) or on [VDrift IRC](http://vdrift.net/staticpages/index.php?page=irc-chat)
+Try the related wiki articles on [car files and formats](Car_files_and_formats.md), [car parameters](Car_parameters.md), or the [car modeling tutorial](3D_modeling.md). If you get stuck, feel free to ask questions in our [Heroes Car.net Help forum](http://vdrift.net/Forum/viewforum.php?f=1) or on [Heroes Car IRC](http://vdrift.net/staticpages/index.php?page=irc-chat)
 
 Contribute
 ----------

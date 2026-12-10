@@ -1,7 +1,7 @@
 Shared sounds
 -------------
 
-VDrift has a number of sounds that are used for all cars. They can be found in the carparts directory.
+Heroes Car has a number of sounds that are used for all cars. They can be found in the carparts directory.
 
     brake.wav        # Brake engage sound (in driver view)
     handbrake.wav    # Handbrake engage sound (in driver view)
@@ -23,7 +23,7 @@ Car engine sounds are stored per car. Default minimum configuration is a single 
 
 #### Advanced engine sound setup
 
-VDrift supports multiple engine sounds with interpolation (blending). To use this feature a <CARNAME>.aud text file has to be created containing sound information. It can contain an arbitrary number of sections, one per sound file.
+Heroes Car supports multiple engine sounds with interpolation (blending). To use this feature a <CARNAME>.aud text file has to be created containing sound information. It can contain an arbitrary number of sections, one per sound file.
 
     [sound1]
     filename=engine_accel_1.wav  # relative path to the sound file

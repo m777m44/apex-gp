@@ -1,0 +1,13 @@
+[Desktop Entry]
+Encoding=UTF-8
+Type=Application
+Version=2007-03-16
+Name=Heroes Car
+GenericName=Racing Simulation
+Comment=Open source racing simulation with drifting in mind
+Icon=heroes-car-64x64.png
+Exec=heroes-car
+Path=.
+Terminal=false
+Categories=Game;Simulation;
+

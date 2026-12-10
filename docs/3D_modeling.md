@@ -1,7 +1,7 @@
 Blender
 -------
 
-[Blender](http://blender.org/) is the best 3D modeling application to use for creating cars, tracks, and related 3D game art for VDrift.
+[Blender](http://blender.org/) is the best 3D modeling application to use for creating cars, tracks, and related 3D game art for Heroes Car.
 
 ### General Use
 

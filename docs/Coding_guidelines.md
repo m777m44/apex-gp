@@ -6,7 +6,7 @@ Header files have .h extensions. Source implementation files have .cpp extension
 Code
 ----
 
-VDrift code is formatted using all tabs and no spaces. The following example demonstrates VDrift's coding style.
+Heroes Car code is formatted using all tabs and no spaces. The following example demonstrates Heroes Car's coding style.
 
     class EXAMPLECLASS
     {
@@ -69,6 +69,6 @@ For "using" directives in .cpp files, specific "using" declarations are preferre
 Testing
 -------
 
-Unit testing is encouraged. VDrift comes with the [QuickTest](http://quicktest.sourceforge.net) unit testing framework. To use, simply \#include "unittest.h" in your source code implementation files.
+Unit testing is encouraged. Heroes Car comes with the [QuickTest](http://quicktest.sourceforge.net) unit testing framework. To use, simply \#include "unittest.h" in your source code implementation files.
 
 <Category:Development>

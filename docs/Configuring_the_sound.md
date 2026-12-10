@@ -1,9 +1,9 @@
-Currently VDrift has 3D sound using OpenAL. In-game sounds include engine RPM sound and tire sounds. The game doesn't have any music yet.
+Currently Heroes Car has 3D sound using OpenAL. In-game sounds include engine RPM sound and tire sounds. The game doesn't have any music yet.
 
 Sound settings
 --------------
 
-Configuring the sound is done by editing [VDrift.config](VDrift_config.md) manually, or by changing the settings in the Options -&gt; Sounds menu. As there is no game music yet, the only option is the volume of game sounds:
+Configuring the sound is done by editing [Heroes Car.config](Heroes Car_config.md) manually, or by changing the settings in the Options -&gt; Sounds menu. As there is no game music yet, the only option is the volume of game sounds:
 
     [sound]
     volume = 1
@@ -30,9 +30,9 @@ Also, certain cars have engines that rev very high, and our engine sound system 
 OpenAL Utility Toolkit
 ----------------------
 
-On older versions of OpenAL, ALUT was part of the OpenAL library. At some point not easily markable with a version number, ALUT became a separate library. This changed the way VDrift must be built, as well as some of the sound code.
+On older versions of OpenAL, ALUT was part of the OpenAL library. At some point not easily markable with a version number, ALUT became a separate library. This changed the way Heroes Car must be built, as well as some of the sound code.
 
-To accomodate users of the old version of OpenAL with ALUT included, there is a switch in the SCons build system used on Linux and FreeBSD. To compile VDrift with "old OpenAL" support, simply add the option to the scons compile command:
+To accomodate users of the old version of OpenAL with ALUT included, there is a switch in the SCons build system used on Linux and FreeBSD. To compile Heroes Car with "old OpenAL" support, simply add the option to the scons compile command:
 
     scons old_openal=1
 

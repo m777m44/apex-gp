@@ -33,7 +33,7 @@ The FAT consists of *numobjs* entries of the following format:
 |-----------------------|--------------|----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | unsigned int          | 0            | offset   | Offset into the file at which this file starts. This offset is in bytes from the beginning of the file.                                                                                            |
 | unsigned int          | 4            | length   | The length of the file this entry corresponds to.                                                                                                                                                  |
-| string\[*maxstrlen*\] | 8            | filename | The name of the file stored at this entry. Note that this is not necessarily null terminated - VDrift stores it in a string of length *maxstrlen + 1* and pads it with a null character at the end |
+| string\[*maxstrlen*\] | 8            | filename | The name of the file stored at this entry. Note that this is not necessarily null terminated - Heroes Car stores it in a string of length *maxstrlen + 1* and pads it with a null character at the end |
 
 ### File Data
 

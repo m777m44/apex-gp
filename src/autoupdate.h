@@ -1,19 +1,19 @@
 /************************************************************************/
 /*                                                                      */
-/* This file is part of VDrift.                                         */
+/* This file is part of Heroes Car.                                         */
 /*                                                                      */
-/* VDrift is free software: you can redistribute it and/or modify       */
+/* Heroes Car is free software: you can redistribute it and/or modify       */
 /* it under the terms of the GNU General Public License as published by */
 /* the Free Software Foundation, either version 3 of the License, or    */
 /* (at your option) any later version.                                  */
 /*                                                                      */
-/* VDrift is distributed in the hope that it will be useful,            */
+/* Heroes Car is distributed in the hope that it will be useful,            */
 /* but WITHOUT ANY WARRANTY; without even the implied warranty of       */
 /* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the        */
 /* GNU General Public License for more details.                         */
 /*                                                                      */
 /* You should have received a copy of the GNU General Public License    */
-/* along with VDrift.  If not, see <http://www.gnu.org/licenses/>.      */
+/* along with Heroes Car.  If not, see <http://www.gnu.org/licenses/>.      */
 /*                                                                      */
 /************************************************************************/
 
@@ -31,11 +31,11 @@ class AutoUpdate
 public:
 	AutoUpdate();
 
-	/// Write the version information to a VDrift config format file.
+	/// Write the version information to a Heroes Car config format file.
 	/// Returns true on success and false on error.
 	bool Write(const std::string & path) const;
 
-	/// Read the version information from a VDrift config format file.
+	/// Read the version information from a Heroes Car config format file.
 	/// Returns true on success and false on error.
 	bool Load(const std::string & path);
 
@@ -58,10 +58,10 @@ public:
 	/// Update the local version record for the specified group and item to the specified version.
 	void SetVersion(const std::string & group, const std::string & item, int newversion);
 
-	/// Get vdrift data url.
+	/// Get heroes-car data url.
 	const std::string & GetFileUrl() const;
 
-	/// Get vdrift svn info url.
+	/// Get heroes-car svn info url.
 	const std::string & GetMetaUrl() const;
 
 	/// Returns true if we have no update data.

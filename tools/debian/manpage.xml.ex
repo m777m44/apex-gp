@@ -36,8 +36,8 @@ and docbook-xsl in your Build-Depends control field.
   <!ENTITY dhsection   "<manvolnum>SECTION</manvolnum>">
   <!ENTITY dhemail     "<email>matt@matt-land.com</email>">
   <!ENTITY dhusername  "Matthew A. Nicholson">
-  <!ENTITY dhucpackage "<refentrytitle>VDRIFT</refentrytitle>">
-  <!ENTITY dhpackage   "vdrift">
+  <!ENTITY dhucpackage "<refentrytitle>HEROES_CAR</refentrytitle>">
+  <!ENTITY dhpackage   "heroes-car">
 
   <!ENTITY debian      "<productname>Debian</productname>">
   <!ENTITY gnu         "<acronym>GNU</acronym>">

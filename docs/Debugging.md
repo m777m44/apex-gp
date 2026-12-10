@@ -1,11 +1,11 @@
-Debugging VDrift can help provide the developers with more information on problems, so they can be more effectively fixed. This article hopes to explain how to do this.
+Debugging Heroes Car can help provide the developers with more information on problems, so they can be more effectively fixed. This article hopes to explain how to do this.
 
 General
 -------
 
-VDrift outputs most of its debugging info on to the console via "cout" statements. There are some logs kept in ~/.vdrift/logs/ but they are not used much. To get more output on the console, users can simply use the **-verbose** option when running the game:
+Heroes Car outputs most of its debugging info on to the console via "cout" statements. There are some logs kept in ~/.heroes-car/logs/ but they are not used much. To get more output on the console, users can simply use the **-verbose** option when running the game:
 
-    vdrift -verbose
+    heroes-car -verbose
 
 This will drastically increase the amount of debugging output. This may reduce game performance but makes it easier to get an idea of where problems are occurring.
 
@@ -16,13 +16,13 @@ If the game crashes it is easiest to get information about the crash from GDB, t
 
 ### GDB
 
-On Linux debugging can be done using **gdb**. First, VDrift must be compiled with debugging symbols. To turn on debugging symbols simply use the **release=0** option when running SCons:
+On Linux debugging can be done using **gdb**. First, Heroes Car must be compiled with debugging symbols. To turn on debugging symbols simply use the **release=0** option when running SCons:
 
     scons release=0
 
-Now the binary (which is in the build/ directory if it is not installed) can be analyzed with GDB. Make sure you have the program **gdb** installed on your system, then run GDB on the vdrift binary (change "build/vdrift" to just "vdrift" if you ran **scons install**):
+Now the binary (which is in the build/ directory if it is not installed) can be analyzed with GDB. Make sure you have the program **gdb** installed on your system, then run GDB on the heroes-car binary (change "build/heroes-car" to just "heroes-car" if you ran **scons install**):
 
-    gdb build/vdrift
+    gdb build/heroes-car
 
 This will put you on the gdb shell where you can then run the game. Here you can also specify any command line arguments to pass to the game. **-verbose** is added here as an example, but no options are necessary for debugging.
 
@@ -36,6 +36,6 @@ If the game crashes (commonly resulting in a "Segmentation Fault" error) while r
 
     (gdb) backtrace
 
-The output of this command can be posted on the VDrift forums for the developers to see. Please follow up on your post, as we may have other questions for you or may need you to perform other tests to properly identify the problem.
+The output of this command can be posted on the Heroes Car forums for the developers to see. Please follow up on your post, as we may have other questions for you or may need you to perform other tests to properly identify the problem.
 
 <Category:Development>

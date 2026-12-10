@@ -1,9 +1,9 @@
-A small selection of cars are distributed in the release VDrift packages. You can download additional cars from within VDrift itself. Go to Updates -&gt; Check for updates. If any are available go Back -&gt; Manage Cars, select the car to update and click "Download".
+A small selection of cars are distributed in the release Heroes Car packages. You can download additional cars from within Heroes Car itself. Go to Updates -&gt; Check for updates. If any are available go Back -&gt; Manage Cars, select the car to update and click "Download".
 
 List of cars
 ------------
 
-The following cars are in the [data repository](http://sourceforge.net/p/vdrift/code/HEAD/tree/vdrift-data/cars/) of VDrift.
+The following cars are in the [data repository](http://sourceforge.net/p/vdrift/code/HEAD/tree/vdrift-data/cars/) of Heroes Car.
 -   350Z: Nissan 350Z
 -   360: Ferrari 360 Modena
 -   3S: Mazda 3

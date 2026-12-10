@@ -1,4 +1,4 @@
-Many of VDrift's text-based data and configuration files are written in a format native to the game. The format is designed to be simple and easy to read, while flexibly storing many different kinds of data. It allows settings to be categorized into sections.
+Many of Heroes Car's text-based data and configuration files are written in a format native to the game. The format is designed to be simple and easy to read, while flexibly storing many different kinds of data. It allows settings to be categorized into sections.
 
 This format is defined by the *CONFIG* class in **include/config.h** and **src/config.cpp**.
 

@@ -12,10 +12,16 @@ Makefile
 obj
 build
 data
-vdrift
+heroes-car
 doxygen
-vdrift-mac
-vdrift-win
-vdrift.cfg
-vdrift.conf
+heroes-car-mac
+heroes-car-win
+heroes-car.cfg
+heroes-car.conf
 config.log
+
+# Android port build artifacts
+.gradle/
+.cxx/
+android/app/jni/SDL/
+local.properties

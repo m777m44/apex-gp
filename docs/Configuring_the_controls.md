@@ -1,4 +1,4 @@
-VDrift aims to be very user input friendly, and thus there are many different ways to adjust the controls in the game to fit each user's needs. There are options which affect all the controls, options which affect only a certain type of controls, and options that affect each individual control assignment.
+Heroes Car aims to be very user input friendly, and thus there are many different ways to adjust the controls in the game to fit each user's needs. There are options which affect all the controls, options which affect only a certain type of controls, and options that affect each individual control assignment.
 
 Features
 --------
@@ -10,7 +10,7 @@ Features
 Control options
 ---------------
 
-Control options are defined in the text configuration file [options.config](Options_config.md), set in the Options -&gt; Controls menu and its submenus, and stored in the text configuration file [VDrift.config](VDrift_config.md).
+Control options are defined in the text configuration file [options.config](Options_config.md), set in the Options -&gt; Controls menu and its submenus, and stored in the text configuration file [Heroes Car.config](Heroes Car_config.md).
 
 ### AutoClutch
 

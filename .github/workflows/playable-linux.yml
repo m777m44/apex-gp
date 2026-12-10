@@ -1,0 +1,71 @@
+name: Heroes Car playable Linux build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [heroes-car-dev]
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -y -qq
+          sudo apt-get install -y scons libsdl3-dev libdeflate-dev libbullet-dev \
+            libvorbis-dev libcurl4-gnutls-dev
+
+      - name: Fetch official game data
+        run: |
+          wget -q --tries=3 -O /tmp/vdrift-data.tar.bz2 \
+            "https://downloads.sourceforge.net/project/vdrift/vdrift/vdrift-2014-10-20/vdrift-2014-10-20.tar.bz2"
+          mkdir -p /tmp/vdrift-extract
+          tar xjf /tmp/vdrift-data.tar.bz2 -C /tmp/vdrift-extract
+          DATADIR=$(find /tmp/vdrift-extract -type d -name data | head -1)
+          echo "Found data at: $DATADIR"
+          if [ -z "$DATADIR" ]; then echo "data directory not found in tarball" >&2; exit 1; fi
+          mkdir -p heroes-car
+          cp -r "$DATADIR" heroes-car/data
+          ls heroes-car/data | head
+
+      - name: Build (release)
+        run: scons release=1
+
+      - name: Package playable bundle
+        run: |
+          mkdir -p dist
+          cp build/heroes-car dist/
+          cp -r heroes-car/data dist/data
+          cat > dist/تشغيل.sh <<'EOF'
+          #!/bin/sh
+          cd "$(dirname "$0")"
+          ./heroes-car
+          EOF
+          chmod +x dist/تشغيل.sh dist/heroes-car
+          cat > dist/README.txt <<'EOF'
+          Heroes Car — سيارة هيروس v1.0.0 (Linux playable build)
+          ======================================================
+          Requirements: 64-bit Linux, OpenGL 2.0+ GPU, SDL3 runtime libraries
+          (libsdl3), OpenAL is not required.
+
+          Run:
+            ./تشغيل.sh   (or: ./heroes-car from this folder)
+
+          The data/ folder next to the binary is required. If libraries are
+          missing, install: libsdl3-dev / libbullet / libvorbis / libcurl.
+
+          Based on VDrift (GPL-3.0). Heroes Car branding (C) 2026 m777m44.
+          See NOTICE in the source repository.
+          EOF
+          tar czf heroes-car-linux.tar.gz dist
+          du -sh heroes-car-linux.tar.gz
+
+      - name: Upload playable bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: heroes-car-linux-playable
+          path: heroes-car-linux.tar.gz
+          compression-level: 0
+          retention-days: 30

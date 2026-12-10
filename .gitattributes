@@ -1,0 +1,15 @@
+# Binary assets: no text diffs
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.bmp binary
+*.tga binary
+*.dds binary
+*.ktx binary
+*.ktx2 binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.joepack binary
+*.zip binary
+*.tar.gz binary

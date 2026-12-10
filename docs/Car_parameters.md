@@ -137,7 +137,7 @@ Camera
     stiffness = 0.0                 # optional, bounce effect, 0.0 is a sports car and 1.0 is F1-ish.
     fov = 90                        # optional, overrides default field of view angle
 
-VDrift supports an arbitrary number of cameras per car. The default minimum count is 6, camera.0 - camera.5.
+Heroes Car supports an arbitrary number of cameras per car. The default minimum count is 6, camera.0 - camera.5.
 
 Wing
 ----
