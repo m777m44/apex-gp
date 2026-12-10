@@ -21,10 +21,10 @@ If there are thousands of .dof files, you may have to do this in steps to avoid 
 
         joepack/joepack -c objects.jpk *.joe
 
--   Copy *TRACKEDITOR\_TP* into the main VDrift tracks folder *VDRIFT\_TP*. Erase ***VDRIFT\_TP*/objects/\*.joe** (since they are in the pack file).
--   Add ***VDRIFT\_TP*/about.txt** and ensure that the first line is the name of the track.
--   Run VDrift and check out what the track looks like in-game. Note that you will only be able to drive on the roadways you defined in the track editor since no other surfaces have been flagged as collideable. Also take a screenshot for the track selection screen.
--   Add the track selection screenshot to ***VDRIFT\_TP*/trackshot.png** (hopefully these png files will be moved into the folders of the individual tracks soon).
+-   Copy *TRACKEDITOR\_TP* into the main Heroes Car tracks folder *HEROES_CAR\_TP*. Erase ***HEROES_CAR\_TP*/objects/\*.joe** (since they are in the pack file).
+-   Add ***HEROES_CAR\_TP*/about.txt** and ensure that the first line is the name of the track.
+-   Run Heroes Car and check out what the track looks like in-game. Note that you will only be able to drive on the roadways you defined in the track editor since no other surfaces have been flagged as collideable. Also take a screenshot for the track selection screen.
+-   Add the track selection screenshot to ***HEROES_CAR\_TP*/trackshot.png** (hopefully these png files will be moved into the folders of the individual tracks soon).
 -   Open up all of the texture files in ***TRACKEDITOR\_TP*/objects** and review which textures belong to objects that should be collide-able (roads and walls), have full brightness (trees), be mipmapped (fences and fine transparent objects should not be mipmapped), or be skyboxes.
 -   Any textures that have transparent areas are usually colored \#FF00FF in the Racer textures. You'll need to make these truly transparent in the PNG files. An easy way to do this is to use ImageMagick. Use the commands
 

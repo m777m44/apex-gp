@@ -1,9 +1,9 @@
-A small selection of tracks are distributed in the release VDrift packages. You can download additional tracks from within VDrift itself. Go to Updates -&gt; Check for updates. If any are available go Back -&gt; Manage Tracks, select the track to update and click "Download".
+A small selection of tracks are distributed in the release Heroes Car packages. You can download additional tracks from within Heroes Car itself. Go to Updates -&gt; Check for updates. If any are available go Back -&gt; Manage Tracks, select the track to update and click "Download".
 
 List of tracks
 --------------
 
-The following tracks are in the [data repository](http://sourceforge.net/p/vdrift/code/HEAD/tree/vdrift-data/tracks/) of VDrift.
+The following tracks are in the [data repository](http://sourceforge.net/p/vdrift/code/HEAD/tree/vdrift-data/tracks/) of Heroes Car.
 
 -   A1 Ring
 -   Bahrain

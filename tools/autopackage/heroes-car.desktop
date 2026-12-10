@@ -2,11 +2,11 @@
 Encoding=UTF-8
 Type=Application
 Version=2007-03-16
-Name=VDrift
+Name=Heroes Car
 GenericName=Racing Simulation
 Comment=Open source racing simulation with drifting in mind
-Icon=vdrift-64x64.png
-Exec=vdrift
+Icon=heroes-car-64x64.png
+Exec=heroes-car
 Path=.
 Terminal=false
 Categories=Game;Simulation;

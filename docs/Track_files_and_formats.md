@@ -1,4 +1,4 @@
-VDrift's tracks are composed of 3D-modeled objects in .JOE format, PNG graphic files for textures, and text files describing the objects and track.
+Heroes Car's tracks are composed of 3D-modeled objects in .JOE format, PNG graphic files for textures, and text files describing the objects and track.
 
 Files
 -----
@@ -36,7 +36,7 @@ This is a 512x512 PNG graphic file that is displayed in the menu when selecting 
 
 ### track.txt
 
-This file defines various track parameters. This file is in VDrift's [Config file format](Config_file_format.md).
+This file defines various track parameters. This file is in Heroes Car's [Config file format](Config_file_format.md).
 
 ### objects/\*.png
 
@@ -46,7 +46,7 @@ The PNG files have names corresponding to the object they belong to. These are t
 
 This is a plain text file that defines the relationship between objects and textures, and also sets object properties. It is generated and edited with the [Listedit tool](Listedit_tool.md) which is part of the [Track editor](Track_editor.md) tools.
 
-A description of each field in the list.txt file can be found at the following location: <http://svn.vdrift.net/viewvc.cgi/trunk/listedit/format.txt?root=VDrift+Track+Editor&view=co>
+A description of each field in the list.txt file can be found at the following location: <http://svn.vdrift.net/viewvc.cgi/trunk/listedit/format.txt?root=Heroes Car+Track+Editor&view=co>
 
 ### objects/objects.jpk
 

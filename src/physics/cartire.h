@@ -3,12 +3,12 @@
 
 #include "cartirebase.h"
 
-//#define VDRIFTP
+//#define HEROES_CARP
 
-#if defined(VDRIFTP)
+#if defined(HEROES_CARP)
 	#include "physics/cartire3.h"
 	using CarTire = CarTire3;
-#elif defined(VDRIFTN)
+#elif defined(HEROES_CARN)
 	#include "physics/cartire2.h"
 	using CarTire = CarTire2;
 #else

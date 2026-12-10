@@ -1,19 +1,19 @@
 /************************************************************************/
 /*                                                                      */
-/* This file is part of VDrift.                                         */
+/* This file is part of Heroes Car.                                         */
 /*                                                                      */
-/* VDrift is free software: you can redistribute it and/or modify       */
+/* Heroes Car is free software: you can redistribute it and/or modify       */
 /* it under the terms of the GNU General Public License as published by */
 /* the Free Software Foundation, either version 3 of the License, or    */
 /* (at your option) any later version.                                  */
 /*                                                                      */
-/* VDrift is distributed in the hope that it will be useful,            */
+/* Heroes Car is distributed in the hope that it will be useful,            */
 /* but WITHOUT ANY WARRANTY; without even the implied warranty of       */
 /* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the        */
 /* GNU General Public License for more details.                         */
 /*                                                                      */
 /* You should have received a copy of the GNU General Public License    */
-/* along with VDrift.  If not, see <http://www.gnu.org/licenses/>.      */
+/* along with Heroes Car.  If not, see <http://www.gnu.org/licenses/>.      */
 /*                                                                      */
 /************************************************************************/
 
@@ -230,7 +230,7 @@ bool UpdateManager::ApplyUpdate(GameDownloader downloader, Gui & gui, const Path
 	int localversion = autoupdate.GetFormatVersion(group);
 	if (localversion != version)
 	{
-		error_output << "ApplyUpdate: remote format for " << group << " is " << version << " but this version of VDrift only understands " << localversion << std::endl;
+		error_output << "ApplyUpdate: remote format for " << group << " is " << version << " but this version of Heroes Car only understands " << localversion << std::endl;
 		gui.ActivatePage("UpdateFailedVersion", 0.25, error_output);
 		return false;
 	}

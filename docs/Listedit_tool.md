@@ -5,7 +5,7 @@ list.txt format
 
 The list.txt file contains object definitions in sections, separated by a blank line. A description of each field in the list.txt file can be found at the following location:
 
-<https://github.com/VDrift/trackeditor/blob/master/listedit/format.txt>
+<https://github.com/Heroes Car/trackeditor/blob/master/listedit/format.txt>
 
 The numbers next to each of the lines is important to the way the listedit program works.
 

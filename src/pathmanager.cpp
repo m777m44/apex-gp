@@ -1,19 +1,19 @@
 /************************************************************************/
 /*                                                                      */
-/* This file is part of VDrift.                                         */
+/* This file is part of Heroes Car.                                         */
 /*                                                                      */
-/* VDrift is free software: you can redistribute it and/or modify       */
+/* Heroes Car is free software: you can redistribute it and/or modify       */
 /* it under the terms of the GNU General Public License as published by */
 /* the Free Software Foundation, either version 3 of the License, or    */
 /* (at your option) any later version.                                  */
 /*                                                                      */
-/* VDrift is distributed in the hope that it will be useful,            */
+/* Heroes Car is distributed in the hope that it will be useful,            */
 /* but WITHOUT ANY WARRANTY; without even the implied warranty of       */
 /* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the        */
 /* GNU General Public License for more details.                         */
 /*                                                                      */
 /* You should have received a copy of the GNU General Public License    */
-/* along with VDrift.  If not, see <http://www.gnu.org/licenses/>.      */
+/* along with Heroes Car.  If not, see <http://www.gnu.org/licenses/>.      */
 /*                                                                      */
 /************************************************************************/
 
@@ -68,7 +68,7 @@ void PathManager::Init(std::ostream & info_output, std::ostream & error_output)
 		home_directory += homedir;
 
 	// Set data dir.
-	const char * datadir = getenv("VDRIFT_DATA_DIRECTORY");
+	const char * datadir = getenv("HEROES_CAR_DATA_DIRECTORY");
 	if (datadir == NULL)
 #if !defined(_WIN32) && !defined(__APPLE__)
 		if (FileExists("data/settings/options.config"))
@@ -90,9 +90,9 @@ void PathManager::Init(std::ostream & info_output, std::ostream & error_output)
 #ifdef _WIN32
 	const char * appdata = getenv("APPDATA");
 	if (appdata)
-		settings_path = std::string(appdata) + "\\VDrift";
+		settings_path = std::string(appdata) + "\\Heroes Car";
 	else
-		settings_path = home_directory + "\\VDrift";
+		settings_path = home_directory + "\\Heroes Car";
 #else
 	settings_path = home_directory + "/" + SETTINGS_DIR;
 #endif
@@ -113,7 +113,7 @@ void PathManager::Init(std::ostream & info_output, std::ostream & error_output)
 	info_output << std::endl;
 	info_output << "Data directory: " << data_directory;
 	if (datadir)
-		info_output << "\nVDRIFT_DATA_DIRECTORY: " << datadir;
+		info_output << "\nHEROES_CAR_DATA_DIRECTORY: " << datadir;
 #if !defined(_WIN32) && !defined(__APPLE__)
 	info_output << "\nDATA_DIR: " << DATA_DIR;
 #endif
@@ -259,7 +259,7 @@ std::string PathManager::GetTrackRecordsPath() const
 
 std::string PathManager::GetSettingsFile() const
 {
-	return settings_path+"/VDrift.config"+profile_suffix;
+	return settings_path+"/Heroes Car.config"+profile_suffix;
 }
 
 std::string PathManager::GetLogFile() const

@@ -1,12 +1,12 @@
-VDrift includes a very simple unit testing framework for C++ code. It is derived from [QuickTest](http://quicktest.sourceforge.net/).
+Heroes Car includes a very simple unit testing framework for C++ code. It is derived from [QuickTest](http://quicktest.sourceforge.net/).
 
 Running the Tests
 -----------------
 
 Unit tests are compiled by default. To execute run:
 
-* Ubuntu: `build/vdrift -test`
-* macOS: `build/vdrift.app/Contents/MacOS/vdrift -test`
+* Ubuntu: `build/heroes-car -test`
+* macOS: `build/heroes-car.app/Contents/MacOS/heroes-car -test`
 
 ### Results
 
@@ -29,6 +29,6 @@ Consult the [QuickTest How to Use It](http://quicktest.sourceforge.net/usage.htm
 
 ### Example Tests
 
-To look at some example test code already in VDrift, look at **src/\*.cpp** files which contain the macro `QT_TEST`.
+To look at some example test code already in Heroes Car, look at **src/\*.cpp** files which contain the macro `QT_TEST`.
 
 <Category:Development>

@@ -1,4 +1,4 @@
-Cars in VDrift are composed of multiple components. Their graphical representation consists of geometry(mesh), textures and a draw flag which denotes whether the object is to be handled as opaque, transparent or emissive. The setup is done in [car parameters](car_parameters.md) files <CARNAME>.car.
+Cars in Heroes Car are composed of multiple components. Their graphical representation consists of geometry(mesh), textures and a draw flag which denotes whether the object is to be handled as opaque, transparent or emissive. The setup is done in [car parameters](car_parameters.md) files <CARNAME>.car.
 
 Geometry(meshes) can share textures. The number of meshes and textures should be kept low for performance reasons.
 
@@ -16,11 +16,11 @@ Example of a graphical component setup:
 Geometry
 --------
 
-Car geometry is stored in VDrift native [JOE format](JOE_format.md). Import/export scripts for [Blender](http://www.blender.org) are available here: <https://github.com/VDrift/blender-scripts>
+Car geometry is stored in Heroes Car native [JOE format](JOE_format.md). Import/export scripts for [Blender](http://www.blender.org) are available here: <https://github.com/Heroes Car/blender-scripts>
 
 #### Shared Geometry
 
-When loading a mesh VDrift first checks cars/<CARNAME> directory and then falls back to the carparts (and trackparts) directory. The assets in this directory are shared, can be used by all cars.
+When loading a mesh Heroes Car first checks cars/<CARNAME> directory and then falls back to the carparts (and trackparts) directory. The assets in this directory are shared, can be used by all cars.
 
 #### Generated Geometry
 
@@ -46,7 +46,7 @@ Car wheel \[wheel.<id>\] mesh contains only the wheel disc at unit size (0.5 m r
 Textures
 --------
 
-VDrift supports multi-texturing for more realistic geometry surface graphics. Texture are RGBA images in PNG format. As of April 2013 DDS(DXT1-3) is also supported.
+Heroes Car supports multi-texturing for more realistic geometry surface graphics. Texture are RGBA images in PNG format. As of April 2013 DDS(DXT1-3) is also supported.
 
 -   1. Texture (required): Diffuse color (diffuse albedo or diffuse reflectance) in the RGB channels and Color Blending mask in the A channel.
 -   2. Texture (optional): Specular reflection (fresnel reflection coeff at 0 deg) in the RGB channels and Glossiness (surface roughness) in the A channel.
@@ -54,7 +54,7 @@ VDrift supports multi-texturing for more realistic geometry surface graphics. Te
 
 #### Shared Textures
 
-When loading a texture VDrift first looks for it in cars/<CARNAME> directory and then falls back to the carparts (and trackparts) directory.
+When loading a texture Heroes Car first looks for it in cars/<CARNAME> directory and then falls back to the carparts (and trackparts) directory.
 
 #### Car Skins
 

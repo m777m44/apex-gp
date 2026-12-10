@@ -1,4 +1,4 @@
-name: VDrift
+name: Heroes Car
 
 on: [push, pull_request]
 

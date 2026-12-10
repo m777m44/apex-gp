@@ -1,10 +1,10 @@
 [Desktop Entry]
 Type=Application
-Name=VDrift
+Name=Heroes Car
 Version=1.0
 GenericName=Racing Simulation
 Comment=An open source driving simulation made with drift racing in mind
-Exec=vdrift
-Icon=vdrift
+Exec=heroes-car
+Icon=heroes-car
 Terminal=false
 Categories=Game;Simulation;

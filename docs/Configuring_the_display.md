@@ -1,4 +1,4 @@
-Configuring the display is done by editing [VDrift.config](VDrift_config.md) manually, or by changing the settings in the Options -&gt; Display and Options -&gt; Display -&gt; Advanced menus.
+Configuring the display is done by editing [Heroes Car.config](Heroes Car_config.md) manually, or by changing the settings in the Options -&gt; Display and Options -&gt; Display -&gt; Advanced menus.
 
 Display Options
 ---------------
@@ -7,7 +7,7 @@ Display Options
 
 -   type: integer pair
 -   settings: display.width, display.height
--   values: depends on the file **vdrift/data/lists/videomodes** and the resolutions your video card makes available
+-   values: depends on the file **heroes-car/data/lists/videomodes** and the resolutions your video card makes available
 
 Change the resolution of the game display.
 
@@ -49,9 +49,9 @@ Enable/disable the heads up display.
 
 -   type: string
 -   setting: display.skin
--   values: default "simple", the name of any directory in **vdrift/data/skins/**
+-   values: default "simple", the name of any directory in **heroes-car/data/skins/**
 
-Change the graphics and layout of the VDrift menus.
+Change the graphics and layout of the Heroes Car menus.
 
 ### Input Graph
 

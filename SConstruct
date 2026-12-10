@@ -3,15 +3,17 @@ import os, sys, time, errno, SCons
 #---------------#
 # Build Options #
 #---------------#
-opts = Variables('vdrift.conf', ARGUMENTS)
-opts.Add('arch', 'Target architecture to compile vdrift for (x86, 686, p4, axp, a64, prescott, nocona, core2)', 'x86')
+opts = Variables('heroes-car.conf', ARGUMENTS)
+opts.Add('arch', 'Target architecture to compile heroes-car for (x86, 686, p4, axp, a64, prescott, nocona, core2)', 'x86')
 opts.Add('pkg_config', 'Executable for pkg-config', 'pkg-config')
-opts.Add('destdir', 'Staging area to install VDrift to.  Useful for packagers. ', '')
+opts.Add('destdir', 'Staging area to install Heroes Car to.  Useful for packagers. ', '')
 opts.Add('builddir_release', 'Release build directory.', 'build')
 opts.Add('builddir_debug', 'Debug build directory.', 'build')
 opts.Add(BoolVariable('minimal', 'Only install minimal data (3 cars and 2 tracks)', 0))
-opts.Add(BoolVariable('cache', 'Cache options in vdrift.conf', 1))
+opts.Add(BoolVariable('cache', 'Cache options in heroes-car.conf', 1))
 opts.Add(BoolVariable('release', 'Turn off debug option during build', 0))
+opts.Add(BoolVariable('lto', 'Enable link-time optimization (release builds)', 0))
+opts.Add(BoolVariable('march_native', 'Optimize for the host CPU (-march=native)', 0))
 opts.Add(BoolVariable('use_apbuild', 'Set this to 1 if you want to compile with apgcc to create an autopackage', 0))
 opts.Add(BoolVariable('use_binreloc', 'Set this to 1 if you want to compile with Binary Relocation support', 1))
 opts.Add(BoolVariable('os_cc', 'Set this to 1 if you want to use the operating system\'s C compiler environment variable.', 0))
@@ -27,10 +29,10 @@ opts.Add(BoolVariable('verbose', 'Show verbose compiling output', 1))
 #--------------------------#
 # define a list of CPPDEFINES so they don't get mangled...
 cppdefines = []
-default_settingsdir = ".vdrift"
+default_settingsdir = ".heroes-car"
 default_prefix = "/usr/local"
 default_iconsdir = "share/icons/hicolor"
-default_datadir = "share/games/vdrift/data"
+default_datadir = "share/games/heroes-car/data"
 default_localedir = "share/locale"
 default_bindir = "bin"
 
@@ -70,11 +72,11 @@ elif sys.platform == 'darwin':
     opts.Add('SDK', 'the path to an SDK directory', '')
 
     env = Environment(ENV = os.environ,
-        CPPPATH = ['#src', '#vdrift-mac/Frameworks', '#vdrift-mac/Frameworks/SDL3.framework/Headers', '#vdrift-mac/Libraries'],
+        CPPPATH = ['#src', '#heroes-car-mac/Frameworks', '#heroes-car-mac/Frameworks/SDL3.framework/Headers', '#heroes-car-mac/Libraries'],
         CCFLAGS = ['-std=c++14', '-Wall', '-Wextra'],
         CXXFLAGS = Split("$CCFLAGS -Wno-non-virtual-dtor -Wunused-parameter"),
         LIBPATH = ['.'],
-        FRAMEWORKPATH = ['vdrift-mac/Frameworks/'],
+        FRAMEWORKPATH = ['heroes-car-mac/Frameworks/'],
         FRAMEWORKS = [ 'OpenGL' ],
         options = opts)
 
@@ -105,8 +107,8 @@ elif sys.platform == 'darwin':
             LINKFLAGS = ['-Wl,-syslibroot,%s' % sdk_path] )
 
     # Configure reasonable defaults
-    default_settingsdir = 'Library/Preferences/VDrift'
-    default_prefix = "/Applications/VDrift"
+    default_settingsdir = 'Library/Preferences/HeroesCar'
+    default_prefix = "/Applications/Heroes Car"
     default_datadir = "data"
     default_bindir = ""
 
@@ -120,8 +122,8 @@ elif sys.platform == 'darwin':
 elif sys.platform in ['win32', 'msys']:
     env = Environment(ENV = os.environ, tools = ['mingw'],
         CCFLAGS = ['-std=c++14', '-Wall', '-Wextra'],
-        CPPPATH = ['#src', '#vdrift-win/include', '#vdrift-win/bullet'],
-        LIBPATH = ['#vdrift-win/dll'],
+        CPPPATH = ['#src', '#heroes-car-win/include', '#heroes-car-win/bullet'],
+        LIBPATH = ['#heroes-car-win/dll'],
         #LINKFLAGS = ['-static-libgcc', '-static-libstdc++'],
         CPPDEFINES = ['_USE_MATH_DEFINES', '_WIN32', 'WIN32'],
         CC = 'gcc', CXX = 'g++',
@@ -163,21 +165,21 @@ if ARGUMENTS.get('verbose') != "1":
 opts.Add('settings', 'Directory under user\'s home dir where settings will be stored', default_settingsdir )
 opts.Add('prefix', 'Path prefix.', default_prefix)
 # in most case datadir doesn't exist => do not use PathOption (Fails on build)
-opts.Add('datadir', 'Path suffix where VDrift data will be installed', default_datadir)
-opts.Add('iconsdir', 'Path suffix where VDrift icons will be installed', default_iconsdir)
-opts.Add('localedir', 'Path where VDrift locale will be installed', default_localedir)
-opts.Add('bindir', 'Path suffix where VDrift binary executable will be installed', default_bindir)
+opts.Add('datadir', 'Path suffix where Heroes Car data will be installed', default_datadir)
+opts.Add('iconsdir', 'Path suffix where Heroes Car icons will be installed', default_iconsdir)
+opts.Add('localedir', 'Path where Heroes Car locale will be installed', default_localedir)
+opts.Add('bindir', 'Path suffix where Heroes Car binary executable will be installed', default_bindir)
 
 # For the OSX package, but could be useful otherwise
-env['EXECUTABLE_NAME'] = 'vdrift'
-env['PRODUCT_NAME'] = 'vdrift'
+env['EXECUTABLE_NAME'] = 'heroes-car'
+env['PRODUCT_NAME'] = 'heroes-car'
 
 #--------------#
 # Save Options #
 #--------------#
 opts.Update(env)
 if env['cache']:
-    opts.Save('vdrift.conf', env)
+    opts.Save('heroes-car.conf', env)
 
 #--------------------------------------------#
 # distcopy and tarballer functions           #
@@ -342,8 +344,8 @@ Type: 'scons' to compile with the default options.
       'scons release=1' to turn on compiler optimizations and disable debugging info.
       'scons builddir_release=build' to set release build directory.
       'scons builddir_debug=build' to set debug build directory.
-      'scons settings=.VDrift' to change settings directory.
-      'scons install' (as root) to install VDrift.
+      'scons settings=.Heroes Car' to change settings directory.
+      'scons install' (as root) to install Heroes Car.
       'scons wrapper' to build the Python wrapper used by track editor
       'scons use_apbuild=1' to create an autopackage (building with apbuild)
       'scons use_binreloc=0' to turn off binary relocation support
@@ -355,7 +357,7 @@ Type: 'scons' to compile with the default options.
       'scons profiling=1' to enable profiling support
 %s 
 
-Note: The options you enter will be saved in the file vdrift.conf and they will be the defaults which are used every subsequent time you run scons.""" % opts.GenerateHelpText(env))
+Note: The options you enter will be saved in the file heroes-car.conf and they will be the defaults which are used every subsequent time you run scons.""" % opts.GenerateHelpText(env))
 
 #--------------------------#
 # Check for Libs & Headers #
@@ -386,7 +388,7 @@ if sys.platform in ['win32', 'msys', 'cygwin']:
     env['use_apbuild'] = False
     env['data_directory'] = "./data"
     env['locale_directory'] = "./data/locale"
-    env['settings'] = "VDrift"
+    env['settings'] = "Heroes Car"
     cppdefines.append(("DATA_DIR", '"%s"' % env['data_directory']))
     cppdefines.append(("LOCALE_DIR", '"%s"' % env['locale_directory']))
 #elif ('darwin' == env['PLATFORM']):
@@ -403,6 +405,10 @@ build_dir = 'build'
 if env['release']:
     # release build, debugging off, optimizations on
     env.Append(CCFLAGS = ['-O3', '-pipe'])
+    if env['lto']:
+        env.Append(CCFLAGS = ['-flto'], LINKFLAGS = ['-flto'])
+    if env['march_native']:
+        env.Append(CCFLAGS = ['-march=native'])
     build_dir = env['builddir_release']
 else:
     # debug build, lots of debugging, no optimizations
@@ -491,11 +497,11 @@ write_definitions(cppdefines)
 #-----------------#
 # Create Archives #
 #-----------------#
-src_dir_name = build_dir + '/vdrift-%s-src' % version
-bin_dir_name = build_dir + '/vdrift-%s-bin' % version
+src_dir_name = build_dir + '/heroes-car-%s-src' % version
+bin_dir_name = build_dir + '/heroes-car-%s-bin' % version
 
 env.Distribute(src_dir_name, ['SConstruct'])
-env.Distribute(bin_dir_name, [build_dir + '/vdrift'])
+env.Distribute(bin_dir_name, [build_dir + '/heroes-car'])
 src_dir = Dir( src_dir_name )
 bin_dir = Dir( bin_dir_name )
 
@@ -515,11 +521,11 @@ env.Alias(target = 'bin-package', source = bin_archive)
 Export(['env', 'version', 'src_dir', 'bin_dir'])
 if 'install' in COMMAND_LINE_TARGETS:
     if not os.path.isfile('data/SConscript'):
-        raise 'VDrift data not found. Please make sure data is placed in vdrift directory. See README.md and http://wiki.vdrift.net.' 
+        raise 'Heroes Car data not found. Please make sure data is placed in heroes-car directory. See README.md and http://wiki.vdrift.net.' 
     SConscript('data/SConscript')
     # desktop appdata installation
-    install_desktop = env.Install(env['destdir'] + env['prefix'] + '/share/applications', 'vdrift.desktop')
-    install_appdata = env.Install(env['destdir'] + env['prefix'] + '/share/metainfo', 'vdrift.appdata.xml')
+    install_desktop = env.Install(env['destdir'] + env['prefix'] + '/share/applications', 'heroes-car.desktop')
+    install_appdata = env.Install(env['destdir'] + env['prefix'] + '/share/metainfo', 'heroes-car.appdata.xml')
     env.Alias('install', [install_desktop, install_appdata])
 
 if 'src-package' in COMMAND_LINE_TARGETS:
@@ -530,6 +536,6 @@ if 'data-package' in COMMAND_LINE_TARGETS:
     SConscript('data/SConscript')
 
 if 'autopackage' in COMMAND_LINE_TARGETS:
-    os.system("CXX1=g++-3.4 CXX2=g++-4.1 APBUILD_CXX1=g++-3.4 APBUILD_NO_STATIC_X=1 VDRIFT_VERSION=%s VDRIFT_MINIMAL=%d VDRIFT_RELEASE=%d makepackage tools/autopackage/vdrift.apspec" % (version, env['minimal'], env['release']))
+    os.system("CXX1=g++-3.4 CXX2=g++-4.1 APBUILD_CXX1=g++-3.4 APBUILD_NO_STATIC_X=1 HEROES_CAR_VERSION=%s HEROES_CAR_MINIMAL=%d HEROES_CAR_RELEASE=%d makepackage tools/autopackage/heroes-car.apspec" % (version, env['minimal'], env['release']))
 
 SConscript('src/SConscript', variant_dir = build_dir, duplicate = 0)

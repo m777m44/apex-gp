@@ -1,17 +1,17 @@
-The VDrift community is an always expanding world of open source game developers, gamers on all platforms, artists and designers, and car tuners. It is based totally on the internet. The following links might be useful for users and developers of VDrift.
+The Heroes Car community is an always expanding world of open source game developers, gamers on all platforms, artists and designers, and car tuners. It is based totally on the internet. The following links might be useful for users and developers of Heroes Car.
 
-VDrift
+Heroes Car
 ------
 
-VDrift has several web sites devoted to the project and development. They are:
+Heroes Car has several web sites devoted to the project and development. They are:
 
 -   [Home](http://vdrift.net/) - The main project web site, includes news and forums, and general project information.
--   [Cars](http://cars.vdrift.net/) - VDrift cars database.
+-   [Cars](http://cars.vdrift.net/) - Heroes Car cars database.
 -   [Forum](http://vdrift.net/Forum/) - Discuss new features and development, report bugs and get help with problems in the forums.
--   [SourceForge](http://sourceforge.net/projects/vdrift) - VDrift downloads are hosted on SourceForge, as well as the data repository.
--   [GitHub](https://github.com/VDrift/vdrift) - This includes a public browser for the main VDrift Git tree, as well as HTTP access to the tree itself.
--   [Wiki](http://wiki.vdrift.net/) - The VDrift Wiki is the home of all the project's documentation.
--   [Issue Tracker](http://code.google.com/p/vdrift/issues/list) - Tracks the fixing of bugs and implementing of new features.
+-   [SourceForge](http://sourceforge.net/projects/heroes-car) - Heroes Car downloads are hosted on SourceForge, as well as the data repository.
+-   [GitHub](https://github.com/Heroes Car/heroes-car) - This includes a public browser for the main Heroes Car Git tree, as well as HTTP access to the tree itself.
+-   [Wiki](http://wiki.vdrift.net/) - The Heroes Car Wiki is the home of all the project's documentation.
+-   [Issue Tracker](http://code.google.com/p/heroes-car/issues/list) - Tracks the fixing of bugs and implementing of new features.
 -   [Chat](http://vdrift.net/staticpages/index.php?page=irc-chat) - IRC channel used both for developer discussion and user support. If you have a problem or question feel free to stop by and ask.
 
 Driving Simulation Information
@@ -35,6 +35,6 @@ Some more driving simulators:
 -   [Vamos Automotive Simulator](http://vamos.sourceforge.net/) - A automotive simulation framework with an emphasis on thorough physical modeling and good C++ design. It includes a real-time, first-person, 3D driving application.
 -   [Speed Dreams](http://speed-dreams.sourceforge.net/) - A fork of the TORCS, aiming to implement exciting new features, cars, tracks and AI opponents to make a more enjoyable game for the player, as well as constantly improving visual and physics realism.
 -   [Super TuxCart](http://supertuxkart.sourceforge.net/) - A free 3D kart racing game
--   [Stunt Rally](http://code.google.com/p/vdrift-ogre/) - A racing game that focuses on closed rally tracks with possible stunt elements (jumps, loops, pipes). It uses VDrift for car simulation.
+-   [Stunt Rally](http://code.google.com/p/heroes-car-ogre/) - A racing game that focuses on closed rally tracks with possible stunt elements (jumps, loops, pipes). It uses Heroes Car for car simulation.
 
 <Category:General>

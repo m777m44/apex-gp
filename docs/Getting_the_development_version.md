@@ -1,6 +1,6 @@
-This page describes how to get the source code of VDrift. It assumes your computer meets the [requirements](Requirements.md).
+This page describes how to get the source code of Heroes Car. It assumes your computer meets the [requirements](Requirements.md).
 
-VDrift's code is kept in a [Git](http://git-scm.com/) repository, hosted by [GitHub](https://github.com/VDrift/vdrift). Some operating system's dependencies are also hosted on GitHub, and the data is hosted on [Sourceforge](https://vdrift.svn.sourceforge.net/svnroot/vdrift/vdrift-data) in a [Subversion](http://subversion.apache.org/) repository.
+Heroes Car's code is kept in a [Git](http://git-scm.com/) repository, hosted by [GitHub](https://github.com/Heroes Car/heroes-car). Some operating system's dependencies are also hosted on GitHub, and the data is hosted on [Sourceforge](https://heroes-car.svn.sourceforge.net/svnroot/heroes-car/vdrift-data) in a [Subversion](http://subversion.apache.org/) repository.
 
 Downloading a snapshot
 ----------------------
@@ -9,11 +9,11 @@ Both GitHub and Sourceforge allow you to download a snapshot of the current stat
 
 ### Source code
 
-The source code can be downloaded by going to the [downloads section](https://github.com/VDrift/vdrift/downloads) of GitHub and click either "Download as zip" or "Download as tar.gz". Once it has downloaded, uncompress the resulting file into a folder called **vdrift**.
+The source code can be downloaded by going to the [downloads section](https://github.com/Heroes Car/heroes-car/downloads) of GitHub and click either "Download as zip" or "Download as tar.gz". Once it has downloaded, uncompress the resulting file into a folder called **heroes-car**.
 
 ### Dependencies
 
-Dependencies for Windows and OS X can be downloaded in the same way as the source code, from <https://github.com/VDrift/vdrift-win/downloads> or <https://github.com/VDrift/vdrift-mac/downloads> respectively. They should be uncompressed into **vdrift/vdrift-win** or **vdrift/vdrift-mac**.
+Dependencies for Windows and OS X can be downloaded in the same way as the source code, from <https://github.com/Heroes Car/heroes-car-win/downloads> or <https://github.com/Heroes Car/heroes-car-mac/downloads> respectively. They should be uncompressed into **heroes-car/heroes-car-win** or **heroes-car/heroes-car-mac**.
 
 ### Data
 
@@ -22,7 +22,7 @@ The data can be downloaded from the Sourceforge website or from the Subversion r
 To download using the Sourceforge snapshot feature:
 
 1. Visit [Sourceforge to generate a snapshot](https://sourceforge.net/p/vdrift/code/HEAD/tarball?path=/vdrift-data). The snapshot is very large, 1.5GB at time of writing, and could take some time.
-1. Uncompress the file to the **data** folder in your vdrift location.
+1. Uncompress the file to the **data** folder in your heroes-car location.
 
 Cloning/Checking out
 --------------------
@@ -31,29 +31,29 @@ To easily stay up to date with the latest changes, and to avoid re-downloading l
 
 ### Source code
 
-The following command will clone the source code to a folder called **vdrift** in the current directory:
+The following command will clone the source code to a folder called **heroes-car** in the current directory:
 
-    git clone git://github.com/VDrift/vdrift.git
+    git clone git://github.com/Heroes Car/heroes-car.git
 
-Then navigate to the **vdrift** folder:
+Then navigate to the **heroes-car** folder:
 
-    cd vdrift
+    cd heroes-car
 
 ### Dependencies
 
-Cloning the dependencies for Windows and OS X is similar to cloning the source code. Make sure you are still in the **vdrift** folder, then execute the command for your operating system:
+Cloning the dependencies for Windows and OS X is similar to cloning the source code. Make sure you are still in the **heroes-car** folder, then execute the command for your operating system:
 
 -   Windows:
 
-        git clone git://github.com/VDrift/vdrift-win.git
+        git clone git://github.com/Heroes Car/heroes-car-win.git
 
 -   OS X:
 
-        git clone git://github.com/VDrift/vdrift-mac.git
+        git clone git://github.com/Heroes Car/heroes-car-mac.git
 
 ### Data
 
-The data can be checked out into the **vdrift/data** folder with the following command. Make sure you are still in the **vdrift** folder.
+The data can be checked out into the **heroes-car/data** folder with the following command. Make sure you are still in the **heroes-car** folder.
 
     svn co https://svn.code.sf.net/p/vdrift/code/vdrift-data data
 

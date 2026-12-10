@@ -9,7 +9,7 @@ Features
 Settings
 --------
 
-The current number of replays and the selected replay are stored in the file [VDrift.config](VDrift_config.md), and are defined in [options.config](Options_config.md). Their option names are **game.num\_replays** and **game.selected\_replay**, respectively.
+The current number of replays and the selected replay are stored in the file [Heroes Car.config](Heroes Car_config.md), and are defined in [options.config](Options_config.md). Their option names are **game.num\_replays** and **game.selected\_replay**, respectively.
 
 Recording
 ---------
@@ -18,7 +18,7 @@ To record a replay, simply set the "Record Session" option on the menu to start 
 
 During gameplay you will see a message at the bottom of the screen telling you how much recording time is left. The recording system is currently limited to a fixed file size, and stops recording once this size is reached.
 
-To stop recording, simply leave the game or quit VDrift altogether. The replay is saved when it is stopped. This means if the game crashes, the replay is not saved.
+To stop recording, simply leave the game or quit Heroes Car altogether. The replay is saved when it is stopped. This means if the game crashes, the replay is not saved.
 
 Playback
 --------

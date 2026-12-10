@@ -1,19 +1,19 @@
 /************************************************************************/
 /*                                                                      */
-/* This file is part of VDrift.                                         */
+/* This file is part of Heroes Car.                                         */
 /*                                                                      */
-/* VDrift is free software: you can redistribute it and/or modify       */
+/* Heroes Car is free software: you can redistribute it and/or modify       */
 /* it under the terms of the GNU General Public License as published by */
 /* the Free Software Foundation, either version 3 of the License, or    */
 /* (at your option) any later version.                                  */
 /*                                                                      */
-/* VDrift is distributed in the hope that it will be useful,            */
+/* Heroes Car is distributed in the hope that it will be useful,            */
 /* but WITHOUT ANY WARRANTY; without even the implied warranty of       */
 /* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the        */
 /* GNU General Public License for more details.                         */
 /*                                                                      */
 /* You should have received a copy of the GNU General Public License    */
-/* along with VDrift.  If not, see <http://www.gnu.org/licenses/>.      */
+/* along with Heroes Car.  If not, see <http://www.gnu.org/licenses/>.      */
 /*                                                                      */
 /************************************************************************/
 
@@ -147,7 +147,7 @@ void Game::Start(std::list <std::string> & args)
 		return;
 	}
 
-	info_output << "Starting VDrift: " << VERSION << ", Revision: " << REVISION << ", O/S: " << OS_NAME << std::endl;
+	info_output << "Starting Heroes Car: " << VERSION << ", Revision: " << REVISION << ", O/S: " << OS_NAME << std::endl;
 
 	if (!InitCoreSubsystems())
 	{
@@ -296,9 +296,9 @@ bool Game::InitCoreSubsystems()
 
 	if (!LastStartWasSuccessful())
 	{
-		info_output << "The last VDrift startup was unsuccessful.\n";
+		info_output << "The last Heroes Car startup was unsuccessful.\n";
 		info_output << "Settings have been set to failsafe defaults.\n";
-		info_output << "Your original VDrift.config file was backed up to VDrift.config.backup" << std::endl;
+		info_output << "Your original Heroes Car.config file was backed up to Heroes Car.config.backup" << std::endl;
 		settings.Save(pathmanager.GetSettingsFile()+".backup", error_output);
 		settings.SetFailsafeSettings();
 	}
@@ -325,7 +325,7 @@ bool Game::InitCoreSubsystems()
 		depth_bpp = 24;
 
 	window.Init(
-		"VDrift",
+		"Heroes Car",
 		settings.GetResolutionX(),
 		settings.GetResolutionY(),
 		depth_bpp,

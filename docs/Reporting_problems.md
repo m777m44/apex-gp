@@ -5,11 +5,11 @@ Before reporting
 
 Here are some things you should do before reporting issues to us:
 
--   Make sure you've got the latest version of VDrift from the [VDrift homepage](http://vdrift.net/).
--   Read the release notes for the version of VDrift you are using, and the platform you are running it on. Be sure to check the Known Issues section.
+-   Make sure you've got the latest version of Heroes Car from the [Heroes Car homepage](http://vdrift.net/).
+-   Read the release notes for the version of Heroes Car you are using, and the platform you are running it on. Be sure to check the Known Issues section.
 -   Make sure you've got the latest drivers installed for your video card.
 -   Find a way to reproduce the problem, if you can.
--   Search the forums and check the issue tracker for topics already containing your problem. At least read through the most recent posts in the [Help](http://vdrift.net/Forum/forumdisplay.php?fid=5) and [Bugs](http://vdrift.net/Forum/forumdisplay.php?fid=7) forums and the open issues on [GitHub](https://github.com/VDrift/vdrift/issues) to make sure this it hasn't already been reported. If it's a big problem, the likelihood is that there's a topic about on the front page of the site.
+-   Search the forums and check the issue tracker for topics already containing your problem. At least read through the most recent posts in the [Help](http://vdrift.net/Forum/forumdisplay.php?fid=5) and [Bugs](http://vdrift.net/Forum/forumdisplay.php?fid=7) forums and the open issues on [GitHub](https://github.com/Heroes Car/heroes-car/issues) to make sure this it hasn't already been reported. If it's a big problem, the likelihood is that there's a topic about on the front page of the site.
 
 Tips for reporting problems
 ---------------------------
@@ -40,7 +40,7 @@ Here's a bad example of a bug report:
 Here's a good example of a bug report:
 
     Topic: Crash in latest Windows release
-    Hi, I downloaded the full version of VDrift for Windows (version 2007-03-23) and it crashes
+    Hi, I downloaded the full version of Heroes Car for Windows (version 2007-03-23) and it crashes
     whenever I try to start a new game. The menus all function correctly. My system is Windows XP
     SP2, P4 2 GHz CPU, 1 GB RAM and GeForce 5600 video card with nVidia drivers 9.4.3.2.
 
