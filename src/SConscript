@@ -155,7 +155,7 @@ SConsignFile()
 # Modify Build Environment #
 #--------------------------#
 appdir = ""
-heroes-car_install = None
+heroes_car_install = None
 common_libs = ['vorbisfile', 'curl', 'deflate']
 
 if sys.platform in ['freebsd6', 'freebsd7', 'freebsd8', 'freebsd9']:
@@ -166,8 +166,8 @@ if sys.platform in ['freebsd6', 'freebsd7', 'freebsd8', 'freebsd9']:
     libs_link = ['pthread', common_libs]
 elif ( 'darwin' == sys.platform ):
     common_libs = ['Vorbis', 'cURL']
-    heroes-car_install = "${PRODUCT_NAME}.app"
-    pkgbase = "%s/Contents" % heroes-car_install
+    heroes_car_install = "${PRODUCT_NAME}.app"
+    pkgbase = "%s/Contents" % heroes_car_install
     appdir = "%s/MacOS/" % pkgbase
     pkgsrc = "../heroes-car-mac"
 
@@ -233,14 +233,14 @@ env.Distribute (src_dir, dist_files)
 #--------------------#
 # Compile Executable #
 #--------------------#
-heroes-car = local_env.Program(target='%s${EXECUTABLE_NAME}' % appdir, source=src)
-Default(Alias('heroes-car', heroes-car))
+heroes_car = local_env.Program(target='%s${EXECUTABLE_NAME}' % appdir, source=src)
+Default(Alias('heroes-car', heroes_car))
 
 #---------#
 # Install #
 #---------#
-if not heroes-car_install: heroes-car_install = heroes-car
-install = env.Install(Dir(env.subst("$destdir$prefix/$bindir")), heroes-car_install)
+if not heroes_car_install: heroes_car_install = heroes_car
+install = env.Install(Dir(env.subst("$destdir$prefix/$bindir")), heroes_car_install)
 env.Alias("install", install)
 
 #---------------#
