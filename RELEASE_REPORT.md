@@ -56,24 +56,27 @@ All work lives on branch `heroes-car-dev`, delivered by pull request against
 
 ## 6. Build result
 
-- Command: `scons release=1` — **failed, exit 2** (see `/tmp/build.log`):
-  `pkg-config: not found` → `ParseConfig('pkg-config bullet ...') exited 127`.
-- Root cause is the sandbox environment, not the rebrand: no `pkg-config`, and
-  the SDL3 / Bullet / Vorbis / curl / libdeflate development headers are not
-  installed; the sandbox has no root and no package/network access to add them.
-- Syntax checks that were possible all pass: `SConstruct` (Python compile),
-  `heroes-car.appdata.xml` (XML parse), `heroes-car.desktop`,
-  `src/branding.h` (g++ -fsyntax-level build with warnings level `-Wall -Wextra`).
+- CI build **succeeded** on `ubuntu-latest` (workflow `build.yml`:
+  `scons` with SDL3/Bullet/Vorbis/curl/libdeflate dev packages installed):
+  run [48588389423](https://github.com/m777m44/apex-gp/actions/runs/48588389423)
+  — job `test_Ubuntu / Build` ✓ exit 0, on the `heroes-car-dev` tip.
+- First CI run caught a real defect: the rebrand sed renamed the SCons
+  variables `vdrift` / `vdrift_install` to invalid Python identifiers
+  (`heroes-car`). Fixed in commit `fix(build)` → `heroes_car` /
+  `heroes_car_install`; the executable and alias stay `heroes-car`.
+- Local sandbox build could not run (no `pkg-config`, no dev headers, no
+  root) — CI is the authoritative verification.
+- Other syntax checks pass: `SConstruct` + all `SConscript` files (Python
+  compile), `heroes-car.appdata.xml` (XML), `heroes-car.desktop`,
+  `src/branding.h` (g++ `-std=c++14 -Wall -Wextra`).
 - No sed-broken C++ identifiers: every remaining `heroes-car` occurrence in
   `src/` is inside string literals or comments.
 
 ## 7. Smoke test
 
-**Not run — blocked by the build (§6).** The binary cannot compile in this
-headless environment (no OpenGL display for the game either). A manual smoke
-pass on a desktop machine is required before merging:
-launch `./build/heroes-car`, enter the main menu, open settings, change
-language, start a 30s test race, exit cleanly.
+**Partially verified.** The CI proves the project compiles cleanly after the
+rebrand. Runtime smoke testing (launch, main menu, settings, 30s race, clean
+exit) requires an OpenGL display and is pending on a desktop machine.
 
 ## 8. Legal compliance (GPL)
 
@@ -86,15 +89,21 @@ language, start a 30s test race, exit cleanly.
 
 ## 9. Roadmap (next steps)
 
-1. Merge the PR, then build on a machine with the dev dependencies and run the
-   smoke pass (§7).
+1. Review/merge the PR, then run the runtime smoke pass on a desktop machine
+   (§7).
 2. Apply the glassmorphism + motion spec to the GUI pages in the data pack
    (`vdrift-data`), including Cairo/Inter fonts.
 3. Capture real screenshots into `docs/screenshots/`.
-4. Cut `v1.1.0-heroes` with the themed data pack.
+4. Create the GitHub release for tag `v1.0.0-heroes` (see §10).
+5. Cut `v1.1.0-heroes` with the themed data pack.
 
 ## 10. Links
 
-- Pull request: see the PR opened from `heroes-car-dev` → `master`.
-- Release: `v1.0.0-heroes` on GitHub Releases.
+- Pull request: https://github.com/m777m44/apex-gp/pull/3
+  (`heroes-car-dev` → `master`).
+- CI build: https://github.com/m777m44/apex-gp/actions/runs/48588389423
+- Release: **blocked by platform policy** — release creation is not permitted
+  for this session. Create it from the merged branch via
+  *Releases → Draft a new release → tag `v1.0.0-heroes`*, notes in
+  `CHANGELOG.md`.
 - Brand guide: `docs/BRAND_GUIDE.md` · Rebrand log: `REBRANDING.md`.
